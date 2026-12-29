@@ -1,5 +1,5 @@
 // Tiene l'app disponibile senza internet. Tocca solo la propria memoria, non quella di altre app.
-const C='radici-app-2',F=['./','manifest.json','icona.png'];
+const C='radici-app-3',F=['./','manifest.json','icona.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('radici-app-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||!r.url.startsWith(self.registration.scope))return;
